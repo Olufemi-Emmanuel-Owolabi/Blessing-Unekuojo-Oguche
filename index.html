@@ -308,6 +308,18 @@ section{position:relative;padding:110px 0}
 .rel-body h4{font-family:Syne;font-size:1.1rem;line-height:1.25;margin-bottom:4px;min-height:1.3em}
 .rel-body small{color:var(--muted);font-size:.82rem;display:block;margin-bottom:14px}
 .rel-body a{font-size:.85rem;font-weight:600;color:var(--b)}
+.rel-card{display:flex;flex-direction:column}
+.rel-body{display:flex;flex-direction:column;flex:1}
+.rel-body a{margin-top:auto}
+.rel-desc{color:var(--muted);font-size:.92rem;margin-bottom:12px}
+.rel-quote{font-family:Syne;font-weight:700;font-size:1rem;line-height:1.35;margin-bottom:12px}
+.rel-scripture{font-size:.82rem;font-style:italic;color:var(--muted);border-left:3px solid var(--a);padding:2px 0 2px 12px;margin:0 0 16px}
+.rel-scripture cite{display:block;font-style:normal;font-weight:700;color:var(--ink);margin-top:4px}
+.rel-list{list-style:none;display:grid;gap:6px;margin:0 0 16px;counter-reset:r}
+.rel-list li{counter-increment:r;font-size:.88rem;display:flex;gap:8px;align-items:baseline}
+.rel-list li::before{content:counter(r);font-size:.72rem;font-weight:700;color:#fff;background:var(--grad);border-radius:50%;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.rel-list span{color:var(--muted);font-size:.8rem}
+.is-session .rel-new{background:rgba(255,255,255,.9);color:var(--ink)}
 @media (max-width:920px){.rel-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.rel-grid{grid-template-columns:1fr}}
 .video-note{font-size:.85rem;color:var(--muted);margin-top:18px}
@@ -488,7 +500,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
 
     <div class="hero-visual reveal d2">
       <div class="float-chip fc1"><span class="dot">🏆</span>Best Female Singer (Diaspora) 2025</div>
-      <div class="float-chip fc2"><span class="dot">♪</span>Ministering since 2020</div>
+      <a href="#releases" class="float-chip fc2"><span class="dot">♪</span>New single: Waiting On You</a>
       <div class="portrait" id="portrait">
         <div class="portrait-art">
           <img class="portrait-photo" src="Images/blessed-menorah-17-koinonia-june-miracle-service-hands-raised.jpg" alt="Blessed Menorah ministering in worship">
@@ -545,7 +557,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
       <div class="about-text glass reveal">
         <figure class="about-photo"><img src="Images/blessed-menorah-15-purified-church-portrait.jpg" alt="Portrait of Blessed Menorah" loading="lazy"></figure>
         <p>Blessing Unekuojo Oguche, known on stage as Blessed Menorah, is a Nigerian gospel singer and worship minister who started singing at a very young age.</p>
-        <p>As she grew, she realised music was her true passion, and in 2020 she began pursuing her music ministry on a larger scale. Her sound blends contemporary gospel, spontaneous worship and prayer-inspired expression, and she aims to connect with audiences through both lyrics and the Spirit.</p><p>Her ministry spans music, live worship gatherings and collaborations with other gospel ministers. She has been associated with Koinonia Sound of Revival, has worked with David Dam, Kaestrings and Steve Tebb, and has shared platforms with Dunsin Oyekan and Nathaniel Bassey. In July 2025 she won <strong>Best Female Singer (Diaspora)</strong> at the Eko Heritage Awards in Lagos.</p>
+        <p>As she grew, she realised music was her true passion, and in 2020 she began pursuing her music ministry on a larger scale. Her sound blends contemporary gospel, spontaneous worship and prayer-inspired expression, and she aims to connect with audiences through both lyrics and the Spirit.</p><p>Her ministry spans music, live worship gatherings and collaborations with other gospel ministers. She has been associated with Koinonia Sound of Revival, has worked with David Dam, Kaestrings and Steve Tebb, and has shared platforms with Dunsin Oyekan and Nathaniel Bassey. In July 2025 she won <strong>Best Female Singer (Diaspora)</strong> at the Eko Heritage Awards in Lagos. In November 2026 she released her first original single, <strong>Your Glory</strong>, followed in December by <strong>Waiting On You</strong>.</p>
         <p>Alongside ministry she has built a strong academic record: a BSc in Accounting from Ahmadu Bello University and an MSc in Artificial Intelligence &amp; Data Science from the University of Hull. She now splits her life between Sheffield in the UK and Abuja, Nigeria.</p>
         <a href="#booking" class="btn btn-primary" style="margin-top:8px">Work with Blessed →</a>
       </div>
@@ -555,7 +567,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
       <div class="stat glass reveal"><div class="num grad-text" data-count="2020" data-plain="1">0</div><p>Year her music career began</p></div>
       <div class="stat glass reveal d1"><div class="num grad-text" data-count="0" id="yrsCount">0</div><p>Years performing professionally</p></div>
       <div class="stat glass reveal d2"><div class="num grad-text" data-count="1">0</div><p>Major award (Eko Heritage 2025)</p></div>
-      <div class="stat glass reveal d3"><div class="num grad-text" data-count="2">0</div><p>Countries she calls home</p></div>
+      <div class="stat glass reveal d3"><div class="num grad-text" data-count="2">0</div><p>Original singles released</p></div>
     </div>
   </div>
 </section>
@@ -616,7 +628,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
       <div>
         <div class="eyebrow">Videos</div>
         <h2 class="sec-title">Watch &amp; <span class="grad-text">listen.</span></h2>
-        <p class="sec-lead">Spontaneous worship sessions to pause, behold Jesus and rest in His presence.</p>
+        <p class="sec-lead">Original songs, and spontaneous worship sessions to pause, behold Jesus and rest in His presence.</p>
       </div>
       <a class="btn btn-ghost" id="ytAll" target="_blank" rel="noopener">More on YouTube ↗</a>
     </div>
@@ -626,7 +638,7 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
     </div>
     <div class="releases" id="releases">
       <div class="rel-head reveal">
-        <div><div class="eyebrow">New releases</div><h3>Fresh songs from Blessed Menorah</h3></div>
+        <div><div class="eyebrow">New music</div><h3>Original singles &amp; Beholding sessions</h3></div>
         <span class="rel-count" id="relCount"></span>
       </div>
       <div class="rel-grid" id="vMore"></div>
@@ -782,6 +794,7 @@ const PROFILE = {
     ["State of origin","Kogi State, Nigeria"],
     ["Ministry started","2020"],
     ["Genre","Contemporary gospel & worship"],
+    ["Singles","Your Glory (debut, Nov 2026) · Waiting On You (Dec 2026)",true],
     ["Award","Best Female Singer (Diaspora), Eko Heritage Awards 2025",true],
     ["Secondary school","Redeemed Destiny Royal School",true],
     ["MSc · 2024","Artificial Intelligence & Data Science, University of Hull",true],
@@ -797,7 +810,9 @@ const PROFILE = {
     ["2020","🎤","The ministry begins","She realises music is her true passion and begins pursuing her music ministry on a larger scale as Blessed Menorah."],
     ["2024","🎓","MSc AI & Data Science, Hull","Earns a master's degree from the University of Hull and settles in Sheffield, UK."],
     ["2025","🏆","Eko Heritage Award","Wins Best Female Singer (Diaspora) at the 5th Eko Heritage Awards in Lagos on 27 July 2025."],
-    ["Today","★","Ministering across nations","She leads worship and ministers in song across the UK and Nigeria, shares spontaneous worship sessions such as The Beholding, and keeps releasing new songs."]
+    ["Nov 2026","💿","Debut single: Your Glory","Releases her first original single, Your Glory, on 27 November, a song of beholding His glory and worshipping Him forevermore."],
+    ["Dec 2026","🎵","Waiting On You","Follows up on 4 December with Waiting On You, a song of faith for every season of waiting, inspired by Romans 8:18."],
+    ["Today","★","Ministering across nations","She leads worship and ministers in song across the UK and Nigeria, releases original music, and shares her Beholding worship sessions online."]
   ],
 
   // Highlights: set todo:true on anything still to be filled in.
@@ -810,8 +825,9 @@ const PROFILE = {
     {img:"Images/blessed-menorah-14-koinonia-deliver-us-from-evil-worship.jpg", ico:"🕊️", title:"Spontaneous worship", text:"Known for contemporary gospel, spontaneous worship and prayer-inspired expression in live gatherings.", tag:"Sound"},
     {img:"Images/blessed-menorah-18-koinonia-keys-to-destiny-fulfillment-solo.jpg", ico:"📰", title:"Featured in P.M. News", text:"Her award and ministry were reported by P.M. News Nigeria on 28 July 2025.", tag:"Press", link:"https://pmnewsnigeria.com/2025/07/28/blessed-menorah-wins-best-female-singer-diaspora-at-2025-eko-heritage-awards/"},
     {img:"Images/blessed-menorah-04-koinonia-witnesses-part-two.jpg", ico:"🎓", title:"Artist and technologist", text:"Pairs her ministry with an MSc in AI & Data Science from the University of Hull (2024).", tag:"2024"},
-    {img:"Images/blessed-menorah-17-koinonia-june-miracle-service-hands-raised.jpg", ico:"♪", title:"New songs out now", text:"Blessed Menorah has released new songs on YouTube, adding to her growing catalogue of worship music.", tag:"New releases", link:"#releases"},
-    {img:"Images/blessed-menorah-13-koinonia-june-miracle-service-under-the-lights.jpg", ico:"▶", title:"The Beholding", text:"A spontaneous, inspirational worship session on YouTube, with songs by Jesus Image, CeCe Winans, Dunsin Oyekan and Victoria Orenze.", tag:"Worship session", link:"https://www.youtube.com/watch?v=TZ3lQmyxG7w"}
+    {img:"Images/blessed-menorah-17-koinonia-june-miracle-service-hands-raised.jpg", ico:"🎵", title:"Waiting On You", text:"Her second single, premiered 4 December 2026: a song of faith for anyone in a season of waiting, rooted in Romans 8:18.", tag:"New single", link:"https://www.youtube.com/watch?v=xz6MQTXpkQg"},
+    {img:"Images/blessed-menorah-07-koinonia-august-miracle-service-solo.jpg", ico:"💿", title:"Your Glory: debut single", text:"Her first original single, premiered 27 November 2026, born out of hunger for the Lord and a longing to behold His glory.", tag:"First single", link:"https://www.youtube.com/watch?v=a434qM5LMi8"},
+    {img:"Images/blessed-menorah-13-koinonia-june-miracle-service-under-the-lights.jpg", ico:"▶", title:"The Beholding", text:"Her series of spontaneous, inspirational worship sessions on YouTube, with songs by Jesus Image, CeCe Winans, Dunsin Oyekan, Victoria Orenze and Sunmisola Agbebi.", tag:"Worship session", link:"https://www.youtube.com/watch?v=TZ3lQmyxG7w"}
   ],
 
   awards: [
@@ -827,12 +843,18 @@ const PROFILE = {
      about:"An inspirational worship session to rest in His presence, adoring the great and mighty King. A moment to pause, behold Jesus, and lift our hearts in worship.",
      tagline:"Beholding Jesus. Becoming like Him.",
      setlist:[["Worthy Is Your Name","Jesus Image"],["Holy Forever","CeCe Winans"],["Baba","Dunsin Oyekan"],["The Glory Song","Dunsin Oyekan"],["Eh Eh Eh Chant","Victoria Orenze"]],
-     credit:"Worship cover recorded for devotional and inspirational purposes. All songs, lyrics and compositions belong to their original writers, artists and copyright owners.", poster:"Images/blessed-menorah-09-koinonia-solo-ministration.jpg"},
-    // New releases. On the live site the title and thumbnail are pulled from YouTube automatically;
-    // type a title here to override it.
-    {title:"", sub:"New release", url:"https://www.youtube.com/watch?v=xz6MQTXpkQg", poster:"Images/blessed-menorah-17-koinonia-june-miracle-service-hands-raised.jpg"},
-    {title:"", sub:"New release", url:"https://www.youtube.com/watch?v=a434qM5LMi8", poster:"Images/blessed-menorah-07-koinonia-august-miracle-service-solo.jpg"},
-    {title:"", sub:"New release", url:"https://www.youtube.com/watch?v=d0CIz7QTimg", poster:"Images/blessed-menorah-18-koinonia-keys-to-destiny-fulfillment-solo.jpg"}
+     credit:"The Beholding sessions are worship covers recorded for devotional and inspirational purposes. All songs, lyrics and compositions belong to their original writers, artists and copyright owners.", poster:"Images/blessed-menorah-09-koinonia-solo-ministration.jpg"},
+    // Releases, newest first. kind: "single" (original song) or "session" (The Beholding worship covers).
+    {kind:"single", title:"Waiting On You", sub:"New single", type:"Official audio", date:"Premiered 4 Dec 2026", url:"https://www.youtube.com/watch?v=xz6MQTXpkQg", poster:"Images/blessed-menorah-17-koinonia-june-miracle-service-hands-raised.jpg",
+     desc:"A song for anyone in a season of waiting, to steady their faith and trust in God's Word. Your waiting is not wasted: God is working, even when you cannot see it.",
+     scripture:["For the sufferings of this present time are not worthy to be compared to the glory which shall be revealed in us.","Romans 8:18"]},
+    {kind:"single", title:"Your Glory", sub:"First single", type:"Official audio", date:"Premiered 27 Nov 2026", url:"https://www.youtube.com/watch?v=a434qM5LMi8", poster:"Images/blessed-menorah-07-koinonia-august-miracle-service-solo.jpg",
+     desc:"Her debut single, born out of depth and hunger for the Lord: a place of dying to self and longing for more of Him. A song of beholding His glory and worshipping Him forevermore.",
+     quote:"The heavens declare Your glory, and I worship You forevermore.",
+     scripture:["And the twenty-four elders fall down before him that sat on the throne, and worship him that liveth for ever and ever.","Revelation 4:10"]},
+    {kind:"session", title:"Ayileyipada · Oloruko Aperire Jesu", sub:"The Beholding", type:"Soaking worship", date:"24 Nov 2026", url:"https://www.youtube.com/watch?v=d0CIz7QTimg", poster:"Images/blessed-menorah-18-koinonia-keys-to-destiny-fulfillment-solo.jpg",
+     desc:"A Beholding session to rest in His presence and keep our gaze fixed on Jesus.",
+     setlist:[["Ayileyipada","Sunmisola Agbebi"],["Oloruko Aperire Jesu","Dunsin Oyekan"]]}
   ],
 
   // Gallery: photos live in the Images/ folder. size can be "tall" or "wide".
@@ -911,7 +933,7 @@ socials($("#heroSocials")); socials($("#footSocials"));
 $("#wave").innerHTML = Array.from({length:32},(_,i)=>`<i style="animation-delay:${(-Math.random()*1.2).toFixed(2)}s;animation-duration:${(0.8+Math.random()*0.9).toFixed(2)}s"></i>`).join("");
 
 /* marquee */
-const mq=["Gospel","Worship","Award Winner","Blessed Menorah","New Music","The Beholding","Spontaneous Worship","Sheffield","Abuja"];
+const mq=["Gospel","Worship","Award Winner","Blessed Menorah","Your Glory","Waiting On You","The Beholding","Spontaneous Worship","Sheffield","Abuja"];
 $("#marquee").innerHTML = [...mq,...mq].map(t=>`<span>${t}</span>`).join("");
 
 /* facts */
@@ -1003,26 +1025,23 @@ $("#vSide").innerHTML = (f.setlist?`<div class="setlist glass reveal">
 const rels=vids.slice(1);
 if(!rels.length){ $("#releases").style.display="none"; }
 else {
-  $("#relCount").textContent = rels.length===1 ? "1 song" : rels.length+" songs";
+  const nS=rels.filter(v=>v.kind==="single").length, nB=rels.length-nS;
+  $("#relCount").textContent = [nS?`${nS} original single${nS>1?"s":""}`:"", nB?`${nB} Beholding session${nB>1?"s":""}`:""].filter(Boolean).join(" · ");
   $("#vMore").innerHTML = rels.map((v,i)=>{
     const id=ytId(v.url);
     const poster = embedAllowed && id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : v.poster;
-    return `<article class="rel-card glass reveal d${i%3+1}">
+    return `<article class="rel-card glass reveal d${i%3+1} ${v.kind==="session"?"is-session":"is-single"}">
       <div style="position:relative">${videoCard({...v,poster,fallback:v.poster},false).replace('class="vthumb reveal"','class="vthumb"')}<span class="rel-new">${esc(v.sub||"New release")}</span></div>
-      <div class="rel-body"><h4 data-yt="${esc(v.url)}">${esc(v.title||"New release")}</h4><small data-yt-author="${esc(v.url)}">Blessed Menorah</small>
-      <a href="${esc(v.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></article>`;
+      <div class="rel-body">
+        <h4>${esc(v.title)}</h4>
+        <small>${esc([v.type,v.date].filter(Boolean).join(" · "))}</small>
+        ${v.desc?`<p class="rel-desc">${esc(v.desc)}</p>`:""}
+        ${v.quote?`<p class="rel-quote grad-text">"${esc(v.quote)}"</p>`:""}
+        ${v.setlist?`<ol class="rel-list">${v.setlist.map(([t,a])=>`<li><b>${esc(t)}</b> <span>${esc(a)}</span></li>`).join("")}</ol>`:""}
+        ${v.scripture?`<blockquote class="rel-scripture">${esc(v.scripture[0])}<cite>${esc(v.scripture[1])}</cite></blockquote>`:""}
+        <a href="${esc(v.url)}" target="_blank" rel="noopener">${v.kind==="single"?"Listen on YouTube ↗":"Watch on YouTube ↗"}</a>
+      </div></article>`;
   }).join("");
-  // live site: fill in the real titles from YouTube (via noembed, which allows cross-site requests)
-  if(embedAllowed){
-    rels.forEach(v=>{
-      if(v.title) return;
-      fetch("https://noembed.com/embed?url="+encodeURIComponent(v.url)).then(r=>r.json()).then(d=>{
-        if(!d||!d.title) return;
-        document.querySelectorAll(`[data-yt="${CSS.escape(v.url)}"]`).forEach(h=>h.textContent=d.title);
-        if(d.author_name) document.querySelectorAll(`[data-yt-author="${CSS.escape(v.url)}"]`).forEach(h=>h.textContent=d.author_name);
-      }).catch(()=>{});
-    });
-  }
 }
 if(f.credit) $("#vNote").dataset.credit=f.credit;
 document.querySelectorAll(".vthumb").forEach(a=>a.addEventListener("click",e=>{
