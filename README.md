@@ -21,3 +21,5 @@ To add a photo, put it in `Images/` and add it to `gallery` (or set it as a high
 ## Hosting
 
 The site is ready for GitHub Pages: **Settings → Pages → Deploy from branch → `main` / root**.
+
+Live site: https://www.blessed-menorah.co.uk/
