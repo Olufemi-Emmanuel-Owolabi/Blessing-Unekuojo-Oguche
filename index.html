@@ -806,11 +806,10 @@ const PROFILE = {
   hideThemePicker: false, // set true to remove the colour switcher once you've chosen
   links: {
     youtube:   "",   // e.g. "https://youtube.com/@blessedmenorah"
-    instagram: "",   // paste her Instagram profile link, e.g. "https://www.instagram.com/USERNAME"
-    facebook:  "",   // paste her Facebook profile link, e.g. "https://www.facebook.com/USERNAME"
+    instagram: "https://www.instagram.com/blessing_.oguche/",
     tiktok:    "https://www.tiktok.com/@blessed_menorah",
     // Names shown in "Connect with me" (shown even before a link is added)
-    handles: { instagram:"Blessed Menorah", facebook:"Blessing Oguche", tiktok:"@Blessed_Menorah", youtube:"Blessed Menorah" },
+    handles: { instagram:"@blessing_.oguche", tiktok:"@Blessed_Menorah", youtube:"Blessed Menorah" },
     featuredVideo: "https://www.youtube.com/watch?v=TZ3lQmyxG7w" // full YouTube URL, e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
   },
   bookingEmail: "",   // e.g. "bookings@blessedmenorah.com"
@@ -935,13 +934,12 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 
 /* socials */
 const ICONS = {
-  facebook:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>',
   youtube:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg>',
   instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
   tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9a7.4 7.4 0 0 0 4.3 1.4V7.2a4.3 4.3 0 0 1-3.2-1.4z"/></svg>'
 };
-const SOCIAL_ORDER=["instagram","facebook","tiktok","youtube"];
-const SOCIAL_NAMES={instagram:"Instagram",facebook:"Facebook",tiktok:"TikTok",youtube:"YouTube"};
+const SOCIAL_ORDER=["instagram","tiktok","youtube"];
+const SOCIAL_NAMES={instagram:"Instagram",tiktok:"TikTok",youtube:"YouTube"};
 function socials(el){
   // icon buttons: only platforms that have a link
   el.innerHTML = SOCIAL_ORDER.filter(k=>PROFILE.links[k]).map(k=>
