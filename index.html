@@ -423,6 +423,8 @@ section{position:relative;padding:110px 0}
 .check{width:80px;height:80px;margin:0 auto 20px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
 .check svg{width:38px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:50;stroke-dashoffset:50;animation:draw .6s .2s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
+.form-err{color:#e11d48;font-size:.88rem;margin-top:12px;min-height:1em;text-align:center}
+.btn[disabled]{opacity:.7;cursor:wait}
 .success pre{text-align:left;white-space:pre-wrap;font-family:inherit;font-size:.88rem;background:rgba(20,26,46,.04);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0;max-height:220px;overflow:auto;color:var(--muted)}
 .success .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .success .btn{width:auto}
@@ -733,7 +735,8 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
       </div>
 
       <div class="form glass reveal d1">
-        <form id="bookForm" novalidate>
+        <form id="bookForm" action="https://formspree.io/f/mzegevwo" method="POST" novalidate>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <div class="form-row">
             <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" placeholder="Jane Doe"><div class="msg">Please enter your name</div></div>
             <div class="field"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@email.com"><div class="msg">Please enter a valid email</div></div>
@@ -758,16 +761,17 @@ footer{padding:60px 0 40px;border-top:1px solid var(--line)}
               <select id="f-budget" name="budget"><option value="">Select…</option><option>Under £500</option><option>£500 to £1,500</option><option>£1,500 to £5,000</option><option>£5,000+</option><option>Let's discuss</option></select></div>
           </div>
           <div class="field"><label for="f-msg">Tell us about your event *</label><textarea id="f-msg" name="message" placeholder="Set length, songs you'd love, schedule, anything else…"></textarea><div class="msg">Please add a few details</div></div>
-          <button class="btn btn-grad" type="submit">Send booking request →</button>
+          <button class="btn btn-grad" type="submit" id="sendBtn">Send booking request →</button>
+          <p class="form-err" id="formErr" role="alert"></p>
         </form>
         <div class="success" id="success">
           <div class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></div>
-          <h3 style="font-size:1.6rem;margin-bottom:6px">Your request is ready</h3>
-          <p style="color:var(--muted)">Send it to Blessed Menorah's team by email, or copy it into a message.</p>
+          <h3 style="font-size:1.6rem;margin-bottom:6px" id="sTitle">Thank you, your request has been sent</h3>
+          <p style="color:var(--muted)" id="sText">Blessed Menorah's team will get back to you by email soon.</p>
           <pre id="summary"></pre>
           <div class="btns">
-            <a class="btn btn-primary" id="mailBtn">Open in email ✉</a>
-            <button class="btn btn-ghost" id="copyBtn" type="button">Copy details</button>
+            <a class="btn btn-primary" id="mailBtn" style="display:none">Open in email ✉</a>
+            <button class="btn btn-ghost" id="copyBtn" type="button" style="display:none">Copy details</button>
             <button class="btn btn-ghost" id="againBtn" type="button">New request</button>
           </div>
           <p style="font-size:.8rem;color:var(--muted);margin-top:14px" id="mailText"></p>
@@ -810,6 +814,7 @@ const PROFILE = {
     handles: { instagram:"@blessing_.oguche", tiktok:"@Blessed_Menorah", youtube:"Blessed Menorah" },
     featuredVideo: "https://www.youtube.com/watch?v=TZ3lQmyxG7w" // full YouTube URL, e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"
   },
+  bookingForm: "https://formspree.io/f/mzegevwo", // booking requests are sent here (Formspree)
   bookingEmail: "",   // e.g. "bookings@blessedmenorah.com"
   bookingPhone: "",   // optional, e.g. "+44 7…"
 
@@ -1141,11 +1146,33 @@ ${d.message}`;
   const to=PROFILE.bookingEmail||"";
   $("#mailBtn").href=`mailto:${to}?subject=${encodeURIComponent("Booking request: "+d.type+" · "+d.date)}&body=${encodeURIComponent(text)}`;
   $("#mailText").textContent = to?`Or email it directly to ${to}`:"";
-  form.style.display="none"; $("#success").classList.add("show");
+  const showDone=(sent)=>{
+    $("#sTitle").textContent = sent ? "Thank you, your request has been sent" : "Your request is ready to send";
+    $("#sText").textContent  = sent ? "Blessed Menorah's team will get back to you by email soon. Here's a copy for your records."
+                                    : "We couldn't send it automatically. Please email it or copy it into a message instead.";
+    $("#mailBtn").style.display = sent ? "none" : "";
+    $("#copyBtn").style.display = "";
+    form.style.display="none"; $("#success").classList.add("show");
+    $("#success").scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  if(!PROFILE.bookingForm){ showDone(false); return; }
+  const btn=$("#sendBtn"), label=btn.textContent; btn.disabled=true; btn.textContent="Sending…"; $("#formErr").textContent="";
+  const fd=new FormData(form);
+  fd.append("_subject",`Booking request: ${d.type} · ${d.date} · ${d.name}`);
+  fd.append("_replyto",d.email);
+  fetch(PROFILE.bookingForm,{method:"POST",body:fd,headers:{Accept:"application/json"}})
+    .then(r=>r.json().catch(()=>({})).then(j=>({ok:r.ok,j})))
+    .then(({ok,j})=>{
+      btn.disabled=false; btn.textContent=label;
+      if(ok){ showDone(true); return; }
+      const msg=(j&&j.errors&&j.errors.map(x=>x.message).join(", "))||"Something went wrong while sending.";
+      $("#formErr").textContent=msg+" Please check your details and try again.";
+    })
+    .catch(()=>{ btn.disabled=false; btn.textContent=label; showDone(false); });
 });
 form.addEventListener("input",e=>{const f=e.target.closest(".field");if(f)f.classList.remove("err")});
 $("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("#summary").textContent);toast("Booking details copied")}catch{toast("Select the text above to copy it")}};
-$("#againBtn").onclick=()=>{form.reset();form.style.display="";$("#success").classList.remove("show")};
+$("#againBtn").onclick=()=>{form.reset();form.style.display="";$("#success").classList.remove("show");$("#formErr").textContent=""};
 
 /* toast */
 let tt; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600)}
